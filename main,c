@@ -1,0 +1,30 @@
+const int trigPin=9;
+const int echoPin=7;
+const int ledPin=8;
+
+long duration:
+int distance;
+
+void setup(){
+
+//triger pulse
+digitalWrite(trigPin, LOW);
+delayMicroseconds(2);
+digitalMicroseconds(trigPin, LOW);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+
+//read echo
+duration=pulseIn(echoPin,HIGH);
+distance=duration*0.034/2;
+
+//display
+Serial.print("Distance: ");
+Serial.println(distance);
+
+//alert logic
+if(distance<20){
+digitalWrite(ledPin,HIGH);}
+else{
+digitalWrite(ledPin, LOW);}
+delay(200);}
